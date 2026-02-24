@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERAIDI - Créer une demande</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/auth.css">
+    <style>
+        .create-request-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .request-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .form-section {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .form-section h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #1e293b;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #0ea5e9;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(14,165,233,0.1);
+        }
+        
+        .urgency-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .urgency-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .urgency-btn.low:hover {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+        
+        .urgency-btn.medium:hover {
+            border-color: #f59e0b;
+            background: #fef3c7;
+        }
+        
+        .urgency-btn.high:hover {
+            border-color: #f97316;
+            background: #ffedd5;
+        }
+        
+        .urgency-btn.emergency {
+            border-color: #ef4444;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .urgency-btn.selected {
+            border-width: 3px;
+            transform: scale(1.02);
+        }
+        
+        .location-search {
+            position: relative;
+        }
+        
+        .location-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .location-suggestions.show {
+            display: block;
+        }
+        
+        .suggestion-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .suggestion-item:hover {
+            background: #f1f5f9;
+        }
+        
+        .tags-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            min-height: 50px;
+        }
+        
+        .tag {
+            background: #e2e8f0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .tag-remove {
+            cursor: pointer;
+            color: #ef4444;
+            font-weight: bold;
+        }
+        
+        .tag-input-field {
+            border: none;
+            outline: none;
+            flex: 1;
+            min-width: 100px;
+            padding: 5px;
+        }
+        
+        .file-upload {
+            border: 2px dashed #e2e8f0;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: #0ea5e9;
+            background: #f0f9ff;
+        }
+        
+        .file-upload input {
+            display: none;
+        }
+        
+        .file-list {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 6px;
+        }
+        
+        .file-item .remove {
+            margin-left: auto;
+            color: #ef4444;
+            cursor: pointer;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .submit-btn {
+            flex: 2;
+            padding: 15px;
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: #0284c7;
+            transform: translateY(-2px);
+        }
+        
+        .cancel-btn {
+            flex: 1;
+            padding: 15px;
+            background: white;
+            color: #64748b;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cancel-btn:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+        
+        .preview-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            display: none;
+        }
+        
+        .preview-section.show {
+            display: block;
+        }
+        
+        .preview-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar (incluse via JS) -->
+        <aside class="sidebar" id="sidebar-placeholder"></aside>
+        
+        <main class="main-content">
+            <div class="create-request-container">
+                <h1>Créer une demande d'aide</h1>
+                <p class="page-subtitle">Décrivez votre besoin et trouvez de l'aide rapidement</p>
+                
+                <div id="messages"></div>
+                
+                <form id="requestForm" class="request-form">
+                    <!-- Section Informations de base -->
+                    <div class="form-section">
+                        <h3>📋 Informations de base</h3>
+                        
+                        <div class="form-group">
+                            <label for="title">Titre de la demande *</label>
+                            <input type="text" id="title" name="title" required 
+                                   placeholder="Ex: Besoin d'aide pour faire les courses"
+                                   minlength="5" maxlength="100">
+                            <div class="error-message" id="title-error"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">Catégorie *</label>
+                                <select id="category" name="category" required>
+                                    <option value="">Sélectionnez une catégorie</option>
+                                    <option value="medical">🏥 Médical</option>
+                                    <option value="education">📚 Éducation</option>
+                                    <option value="transport">🚗 Transport</option>
+                                    <option value="translation">🌐 Traduction</option>
+                                    <option value="technical">💻 Technique</option>
+                                    <option value="shopping">🛒 Courses</option>
+                                    <option value="administrative">📄 Administrative</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="urgency">Niveau d'urgence *</label>
+                                <div class="urgency-buttons">
+                                    <button type="button" class="urgency-btn low" data-urgency="low">🟢 Basse</button>
+                                    <button type="button" class="urgency-btn medium" data-urgency="medium">🟡 Moyenne</button>
+                                    <button type="button" class="urgency-btn high" data-urgency="high">🟠 Haute</button>
+                                    <button type="button" class="urgency-btn emergency" data-urgency="emergency">🔴 Urgence</button>
+                                </div>
+                                <input type="hidden" id="urgency" name="urgency" value="medium">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Description détaillée *</label>
+                            <textarea id="description" name="description" rows="5" required
+                                      placeholder="Décrivez votre besoin en détail..."
+                                      minlength="10" maxlength="1000"></textarea>
+                            <div class="error-message" id="description-error"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Localisation -->
+                    <div class="form-section">
+                        <h3>📍 Localisation</h3>
+                        
+                        <div class="form-group location-search">
+                            <label for="location">Adresse ou lieu</label>
+                            <input type="text" id="location" name="location" 
+                                   placeholder="Entrez une adresse ou un lieu"
+                                   autocomplete="off">
+                            <div id="location-suggestions" class="location-suggestions"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">Ville</label>
+                                <input type="text" id="city" name="city" 
+                                       placeholder="Ksar El Boukhari">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="country">Pays</label>
+                                <input type="text" id="country" name="country" 
+                                       value="Algérie" placeholder="Algérie">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Contact -->
+                    <div class="form-section">
+                        <h3>📞 Contact</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactPhone">Téléphone</label>
+                                <input type="tel" id="contactPhone" name="contactPhone" 
+                                       placeholder="+213 XX XXX XXX">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input type="email" id="contactEmail" name="contactEmail" 
+                                       placeholder="votre@email.com">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Préférences de temps -->
+                    <div class="form-section">
+                        <h3>⏰ Préférences horaires</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="preferredDate">Date souhaitée</label>
+                                <input type="date" id="preferredDate" name="preferredDate">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="preferredTime">Heure souhaitée</label>
+                                <input type="time" id="preferredTime" name="preferredTime">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Tags -->
+                    <div class="form-section">
+                        <h3>🏷️ Tags</h3>
+                        
+                        <div class="tags-input" id="tagsContainer">
+                            <div id="tagsList"></div>
+                            <input type="text" id="tagInput" class="tag-input-field" 
+                                   placeholder="Tapez un tag et appuyez sur Entrée">
+                        </div>
+                        <input type="hidden" id="tags" name="tags">
+                        <small>Exemples: courses, urgent, handicap, animal, etc.</small>
+                    </div>
+                    
+                    <!-- Section Pièces jointes -->
+                    <div class="form-section">
+                        <h3>📎 Pièces jointes</h3>
+                        
+                        <div class="file-upload" id="fileUploadArea">
+                            <input type="file" id="fileInput" multiple accept="image/*,.pdf,.doc,.docx">
+                            <p>Cliquez ou glissez-déposez des fichiers ici</p>
+                            <small>Images, PDF, documents (max 5 Mo)</small>
+                        </div>
+                        
+                        <div id="fileList" class="file-list"></div>
+                    </div>
+                    
+                    <!-- Aperçu -->
+                    <div class="form-section preview-section" id="previewSection">
+                        <h3>👁️ Aperçu de votre demande</h3>
+                        <div id="preview" class="preview-card"></div>
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="form-actions">
+                        <button type="button" id="previewBtn" class="submit-btn" style="background: #64748b;">
+                            👁️ Aperçu
+                        </button>
+                        <button type="submit" class="submit-btn">
+                            📤 Publier la demande
+                        </button>
+                        <button type="button" id="cancelBtn" class="cancel-btn">
+                            ✖ Annuler
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // État du formulaire
+        let selectedUrgency = 'medium';
+        let tags = [];
+        let files = [];
+        let locationSuggestions = [];
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSidebar();
+            setupEventListeners();
+            checkAuth();
+        });
+        
+        // Charger la sidebar
+        function loadSidebar() {
+            fetch('sidebar.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('sidebar-placeholder').innerHTML = html;
+                })
+                .catch(() => {
+                    // Sidebar par défaut
+                });
+        }
+        
+        // Vérifier l'authentification
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html?redirect=create-request.html';
+            }
+        }
+        
+        // Configuration des événements
+        function setupEventListeners() {
+            // Boutons d'urgence
+            document.querySelectorAll('.urgency-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.urgency-btn').forEach(b => 
+                        b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedUrgency = btn.dataset.urgency;
+                    document.getElementById('urgency').value = selectedUrgency;
+                });
+            });
+            
+            // Tags
+            const tagInput = document.getElementById('tagInput');
+            tagInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ',') {
+                    e.preventDefault();
+                    const tag = tagInput.value.trim();
+                    if (tag && !tags.includes(tag) && tags.length < 10) {
+                        tags.push(tag);
+                        updateTagsDisplay();
+                        tagInput.value = '';
+                    }
+                }
+            });
+            
+            // Recherche de lieu
+            const locationInput = document.getElementById('location');
+            locationInput.addEventListener('input', debounce(handleLocationSearch, 300));
+            
+            // Upload de fichiers
+            const fileUploadArea = document.getElementById('fileUploadArea');
+            const fileInput = document.getElementById('fileInput');
+            
+            fileUploadArea.addEventListener('click', () => fileInput.click());
+            fileUploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileUploadArea.style.borderColor = '#0ea5e9';
+            });
+            
+            fileUploadArea.addEventListener('dragleave', () => {
+                fileUploadArea.style.borderColor = '#e2e8f0';
+            });
+            
+            fileUploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileUploadArea.style.borderColor = '#e2e8f0';
+                handleFiles(e.dataTransfer.files);
+            });
+            
+            fileInput.addEventListener('change', (e) => {
+                handleFiles(e.target.files);
+            });
+            
+            // Aperçu
+            document.getElementById('previewBtn').addEventListener('click', showPreview);
+            
+            // Annulation
+            document.getElementById('cancelBtn').addEventListener('click', () => {
+                if (confirm('Voulez-vous vraiment annuler ? Les données non sauvegardées seront perdues.')) {
+                    window.location.href = 'dashboard.html';
+                }
+            });
+            
+            // Soumission du formulaire
+            document.getElementById('requestForm').addEventListener('submit', handleSubmit);
+        }
+        
+        // Gestion de la recherche de lieu
+        async function handleLocationSearch(e) {
+            const query = e.target.value;
+            if (query.length < 3) return;
+            
+            try {
+                // Simulation - À remplacer par une vraie API de géocodage
+                const suggestions = [
+                    `${query}, Ksar El Boukhari, Algérie`,
+                    `${query}, Alger, Algérie`,
+                    `${query}, Blida, Algérie`
+                ];
+                
+                const suggestionsDiv = document.getElementById('location-suggestions');
+                suggestionsDiv.innerHTML = suggestions.map(s => 
+                    `<div class="suggestion-item">${s}</div>`
+                ).join('');
+                suggestionsDiv.classList.add('show');
+                
+                document.querySelectorAll('.suggestion-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        document.getElementById('location').value = item.textContent;
+                        suggestionsDiv.classList.remove('show');
+                    });
+                });
+            } catch (error) {
+                console.error('Erreur recherche lieu:', error);
+            }
+        }
+        
+        // Gestion des fichiers
+        function handleFiles(newFiles) {
+            const maxSize = 5 * 1024 * 1024; // 5 Mo
+            
+            Array.from(newFiles).forEach(file => {
+                if (file.size <= maxSize && files.length < 5) {
+                    files.push(file);
+                }
+            });
+            
+            updateFileList();
+        }
+        
+        // Mise à jour de l'affichage des fichiers
+        function updateFileList() {
+            const fileList = document.getElementById('fileList');
+            fileList.innerHTML = files.map((file, index) => `
+                <div class="file-item">
+                    <span>📎 ${file.name}</span>
+                    <span>(${(file.size / 1024).toFixed(1)} Ko)</span>
+                    <span class="remove" onclick="removeFile(${index})">✖</span>
+                </div>
+            `).join('');
+        }
+        
+        // Supprimer un fichier
+        window.removeFile = (index) => {
+            files.splice(index, 1);
+            updateFileList();
+        };
+        
+        // Mise à jour des tags
+        function updateTagsDisplay() {
+            const tagsList = document.getElementById('tagsList');
+            tagsList.innerHTML = tags.map(tag => `
+                <span class="tag">
+                    ${tag}
+                    <span class="tag-remove" onclick="removeTag('${tag}')">✖</span>
+                </span>
+            `).join('');
+            
+            document.getElementById('tags').value = JSON.stringify(tags);
+        }
+        
+        // Supprimer un tag
+        window.removeTag = (tag) => {
+            tags = tags.filter(t => t !== tag);
+            updateTagsDisplay();
+        };
+        
+        // Afficher l'aperçu
+        function showPreview() {
+            const preview = document.getElementById('preview');
+            const formData = {
+                title: document.getElementById('title').value,
+                description: document.getElementById('description').value,
+                category: document.getElementById('category').value,
+                urgency: selectedUrgency,
+                location: document.getElementById('location').value,
+                city: document.getElementById('city').value,
+                country: document.getElementById('country').value,
+                contactPhone: document.getElementById('contactPhone').value,
+                contactEmail: document.getElementById('contactEmail').value,
+                tags: tags
+            };
+            
+            const urgencyLabels = {
+                low: '🟢 Basse',
+                medium: '🟡 Moyenne',
+                high: '🟠 Haute',
+                emergency: '🔴 Urgence'
+            };
+            
+            preview.innerHTML = `
+                <h4>${formData.title || 'Sans titre'}</h4>
+                <p><strong>Catégorie:</strong> ${formData.category || 'Non spécifié'}</p>
+                <p><strong>Urgence:</strong> ${urgencyLabels[formData.urgency]}</p>
+                <p><strong>Description:</strong> ${formData.description || 'Aucune description'}</p>
+                <p><strong>Lieu:</strong> ${formData.location || formData.city || formData.country || 'Non spécifié'}</p>
+                ${formData.tags.length ? `<p><strong>Tags:</strong> ${formData.tags.join(', ')}</p>` : ''}
+            `;
+            
+            document.getElementById('previewSection').classList.add('show');
+        }
+        
+        // Soumission du formulaire
+        async function handleSubmit(e) {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Publication en cours...';
+            
+            try {
+                const formData = new FormData();
+                formData.append('title', document.getElementById('title').value);
+                formData.append('description', document.getElementById('description').value);
+                formData.append('category', document.getElementById('category').value);
+                formData.append('urgency', selectedUrgency);
+                formData.append('location', JSON.stringify({
+                    address: document.getElementById('location').value,
+                    city: document.getElementById('city').value,
+                    country: document.getElementById('country').value
+                }));
+                formData.append('contactInfo', JSON.stringify({
+                    phone: document.getElementById('contactPhone').value,
+                    email: document.getElementById('contactEmail').value
+                }));
+                formData.append('preferredTime', JSON.stringify({
+                    date: document.getElementById('preferredDate').value,
+                    time: document.getElementById('preferredTime').value
+                }));
+                formData.append('tags', JSON.stringify(tags));
+                
+                files.forEach(file => {
+                    formData.append('attachments', file);
+                });
+                
+                const response = await api.createRequest(formData);
+                
+                if (response.success) {
+                    showMessage('✅ Demande créée avec succès !', 'success');
+                    setTimeout(() => {
+                        window.location.href = `request.html?id=${response.request._id}`;
+                    }, 2000);
+                }
+            } catch (error) {
+                showMessage(error.message || 'Erreur lors de la création', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = '📤 Publier la demande';
+            }
+        }
+        
+        // Afficher un message
+        function showMessage(text, type) {
+            const messagesDiv = document.getElementById('messages');
+            messagesDiv.innerHTML = `
+                <div class="${type}-message">
+                    ${text}
+                </div>
+            `;
+            
+            setTimeout(() => {
+                messagesDiv.innerHTML = '';
+            }, 5000);
+        }
+        
+        // Debounce utilitaire
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+    </script>
+</body>
+</html>

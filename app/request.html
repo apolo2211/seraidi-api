@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERAIDI - Détail de la demande</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .request-detail-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #64748b;
+            text-decoration: none;
+            margin-bottom: 30px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .request-header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .request-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .request-category {
+            background: #f1f5f9;
+            padding: 6px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .request-urgency {
+            padding: 6px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .request-title {
+            font-size: 2.2rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        .request-status {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .status-open {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-in_progress {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .request-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .info-content h4 {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 3px;
+        }
+
+        .info-content p {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .request-description {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .request-description h3 {
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .request-description p {
+            color: #475569;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .tags-section {
+            margin: 20px 0;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: #f1f5f9;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .attachments-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .attachments-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .attachment-item {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .attachment-item:hover {
+            background: #e2e8f0;
+        }
+
+        .attachment-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .attachment-name {
+            font-size: 0.85rem;
+            color: #475569;
+            word-break: break-word;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .requester-info {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .requester-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .requester-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .requester-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .requester-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #f59e0b;
+            margin-top: 5px;
+        }
+
+        .message-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .message-input {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .message-input textarea {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            resize: none;
+            height: 100px;
+            font-family: inherit;
+        }
+
+        .message-input textarea:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        .message-input button {
+            align-self: flex-end;
+        }
+
+        @media (max-width: 768px) {
+            .request-title {
+                font-size: 1.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo">SERAIDI<span class="dot">.</span></div>
+                <div class="version-badge">v2.0.0</div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-item" onclick="window.location.href='dashboard.html'">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Tableau de Bord</span>
+                </div>
+                <div class="nav-item" onclick="window.location.href='create-request.html'">
+                    <span class="nav-icon">➕</span>
+                    <span class="nav-text">Nouvelle demande</span>
+                </div>
+                <div class="nav-item active">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Détail demande</span>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- Contenu principal -->
+        <main class="main-content">
+            <div class="request-detail-container">
+                <a href="javascript:history.back()" class="back-button">
+                    <span>←</span> Retour
+                </a>
+                
+                <div id="requestContent">
+                    <!-- Le contenu sera chargé dynamiquement -->
+                    <div style="text-align: center; padding: 50px;">
+                        <div class="loading-spinner"></div>
+                        <p>Chargement de la demande...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="api.js"></script>
+    <script>
+        // Récupérer l'ID de la demande depuis l'URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const requestId = urlParams.get('id');
+        
+        // Charger les données
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!requestId) {
+                showError('ID de demande manquant');
+                return;
+            }
+            loadRequest(requestId);
+        });
+        
+        function loadRequest(id) {
+            // Simuler le chargement
+            setTimeout(() => {
+                const request = getMockRequest(id);
+                displayRequest(request);
+            }, 500);
+        }
+        
+        function getMockRequest(id) {
+            return {
+                id: id,
+                title: "Aide pour courses alimentaires",
+                description: "Bonjour, je suis une personne âgée de 75 ans et j'ai des difficultés à me déplacer. J'aurais besoin d'aide pour faire mes courses cette semaine. Je peux rembourser les achats et payer un petit défraiement.\n\nIdéalement, j'aurais besoin de quelqu'un qui puisse passer au supermarché le jeudi ou vendredi matin. La liste de courses est courte (environ 10 articles).\n\nMerci d'avance pour votre aide !",
+                category: "shopping",
+                urgency: "high",
+                status: "open",
+                location: "Ksar El Boukhari",
+                city: "Ksar El Boukhari",
+                country: "Algérie",
+                contactPhone: "+213 555 12 34 56",
+                contactEmail: "contact@example.com",
+                preferredDate: "2024-02-28",
+                preferredTime: "10:00",
+                tags: ["courses", "personne-âgée", "centre-ville"],
+                createdAt: "2024-02-24T10:30:00Z",
+                requester: {
+                    name: "Mohammed K.",
+                    rating: 4.8,
+                    totalHelped: 23,
+                    memberSince: "2023"
+                },
+                attachments: [
+                    { name: "liste_courses.pdf", size: "245 Ko", type: "pdf" },
+                    { name: "photo_identite.jpg", size: "1.2 Mo", type: "image" }
+                ]
+            };
+        }
+        
+        function displayRequest(request) {
+            const container = document.getElementById('requestContent');
+            
+            const urgencyLabels = {
+                low: { text: "Basse", class: "urgency-low" },
+                medium: { text: "Moyenne", class: "urgency-medium" },
+                high: { text: "Haute", class: "urgency-high" },
+                emergency: { text: "Urgence", class: "urgency-emergency" }
+            };
+            
+            const statusLabels = {
+                open: { text: "Ouverte", class: "status-open" },
+                in_progress: { text: "En cours", class: "status-in_progress" },
+                completed: { text: "Terminée", class: "status-completed" },
+                cancelled: { text: "Annulée", class: "status-cancelled" }
+            };
+            
+            const categoryLabels = {
+                shopping: "🛒 Courses",
+                education: "📚 Éducation",
+                transport: "🚗 Transport",
+                translation: "🌐 Traduction",
+                medical: "🏥 Médical",
+                technical: "💻 Technique",
+                administrative: "📄 Administrative",
+                other: "Autre"
+            };
+            
+            container.innerHTML = `
+                <!-- En-tête de la demande -->
+                <div class="request-header">
+                    <div class="request-meta">
+                        <span class="request-category">${categoryLabels[request.category] || request.category}</span>
+                        <span class="request-urgency ${urgencyLabels[request.urgency].class}">${urgencyLabels[request.urgency].text}</span>
+                        <span class="request-status ${statusLabels[request.status].class}">${statusLabels[request.status].text}</span>
+                    </div>
+                    
+                    <h1 class="request-title">${request.title}</h1>
+                    
+                    <div class="request-info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-content">
+                                <h4>Localisation</h4>
+                                <p>${request.location || request.city || request.country}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">📅</div>
+                            <div class="info-content">
+                                <h4>Date souhaitée</h4>
+                                <p>${request.preferredDate ? new Date(request.preferredDate).toLocaleDateString('fr-FR') : 'À convenir'}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">⏰</div>
+                            <div class="info-content">
+                                <h4>Heure souhaitée</h4>
+                                <p>${request.preferredTime || 'À convenir'}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-content">
+                                <h4>Contact</h4>
+                                <p>${request.contactPhone || 'Non renseigné'}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Description -->
+                <div class="request-description">
+                    <h3>📝 Description détaillée</h3>
+                    <p>${request.description.replace(/\n/g, '<br>')}</p>
+                    
+                    ${request.tags ? `
+                        <div class="tags-section">
+                            <h4 style="margin: 20px 0 10px;">🏷️ Tags</h4>
+                            <div class="tags">
+                                ${request.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+                
+                <!-- Pièces jointes -->
+                ${request.attachments ? `
+                    <div class="attachments-section">
+                        <h3>📎 Pièces jointes</h3>
+                        <div class="attachments-list">
+                            ${request.attachments.map(file => `
+                                <div class="attachment-item" onclick="downloadFile('${file.name}')">
+                                    <div class="attachment-icon">${file.type === 'pdf' ? '📄' : '🖼️'}</div>
+                                    <div class="attachment-name">${file.name}</div>
+                                    <small>${file.size}</small>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+                
+                <!-- Informations du demandeur -->
+                <div class="requester-info">
+                    <h3>👤 Informations du demandeur</h3>
+                    <div class="requester-header">
+                        <div class="requester-avatar">${request.requester.name.charAt(0)}</div>
+                        <div>
+                            <div class="requester-name">${request.requester.name}</div>
+                            <div class="requester-rating">
+                                <span>⭐</span>
+                                <span>${request.requester.rating}</span>
+                                <span style="color: #64748b; margin-left: 10px;">• ${request.requester.totalHelped} aides apportées</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Actions -->
+                <div class="action-buttons">
+                    ${request.status === 'open' ? `
+                        <button class="btn btn-primary" onclick="acceptRequest(${request.id})">
+                            <span>🤝</span> Accepter la mission
+                        </button>
+                    ` : ''}
+                    
+                    ${request.status === 'in_progress' ? `
+                        <button class="btn btn-primary" onclick="completeRequest(${request.id})">
+                            <span>✅</span> Marquer comme terminée
+                        </button>
+                    ` : ''}
+                    
+                    <button class="btn btn-secondary" onclick="contactRequester()">
+                        <span>💬</span> Contacter
+                    </button>
+                    
+                    <button class="btn btn-secondary" onclick="shareRequest()">
+                        <span>📤</span> Partager
+                    </button>
+                    
+                    ${request.status === 'open' ? `
+                        <button class="btn btn-danger" onclick="reportRequest(${request.id})">
+                            <span>⚠️</span> Signaler
+                        </button>
+                    ` : ''}
+                </div>
+                
+                <!-- Section message -->
+                <div class="message-section">
+                    <h3>💬 Envoyer un message au demandeur</h3>
+                    <div class="message-input">
+                        <textarea id="messageText" placeholder="Écrivez votre message ici..."></textarea>
+                        <button class="btn btn-primary" onclick="sendMessage()">Envoyer</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function showError(message) {
+            document.getElementById('requestContent').innerHTML = `
+                <div style="text-align: center; padding: 50px;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">😕</div>
+                    <h2>${message}</h2>
+                    <button class="btn btn-primary" onclick="history.back()" style="margin-top: 20px;">
+                        Retour
+                    </button>
+                </div>
+            `;
+        }
+        
+        function acceptRequest(id) {
+            alert('Fonctionnalité à venir : Accepter la mission');
+        }
+        
+        function completeRequest(id) {
+            alert('Fonctionnalité à venir : Marquer comme terminée');
+        }
+        
+        function contactRequester() {
+            alert('Fonctionnalité à venir : Contacter le demandeur');
+        }
+        
+        function shareRequest() {
+            alert('Fonctionnalité à venir : Partager la demande');
+        }
+        
+        function reportRequest(id) {
+            alert('Fonctionnalité à venir : Signaler la demande');
+        }
+        
+        function sendMessage() {
+            const message = document.getElementById('messageText').value;
+            if (message.trim()) {
+                alert('Message envoyé ! (fonctionnalité à venir)');
+                document.getElementById('messageText').value = '';
+            } else {
+                alert('Veuillez écrire un message');
+            }
+        }
+        
+        function downloadFile(filename) {
+            alert(`Téléchargement de ${filename} (fonctionnalité à venir)`);
+        }
+    </script>
+</body>
+</html>

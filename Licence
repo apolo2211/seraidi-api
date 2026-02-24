@@ -1,0 +1,18 @@
+
+---
+
+## 🧭 PLAN DE DÉVELOPPEMENT TECHNIQUE
+
+| Étape | Durée estimée | Objectif | Livrables |
+|-------|----------------|-----------|------------|
+| **1. Analyse & conception** | 2 semaines | Définir les besoins, maquettes UI/UX | Cahier des charges, wireframes |
+| **2. Backend API** | 4 semaines | Développement de l’API REST (Node.js, MongoDB) | Routes, modèles, sécurité JWT |
+| **3. Interface Electron** | 3 semaines | Création de l’application desktop | Fenêtres, navigation, intégration API |
+| **4. Frontend dynamique** | 4 semaines | Intégration du tableau de bord et modules | Composants React/Vue, CSS |
+| **5. Tests & QA** | 2 semaines | Vérification des fonctionnalités et sécurité | Rapport de tests, corrections |
+| **6. Déploiement & maintenance** | Continu | Publication et support technique | Version stable, documentation |
+
+---
+
+Souhaites-tu que je te **génère automatiquement tous ces fichiers dans un dossier compressé (.zip)** prêt à exécuter avec Node.js et Electron (avec l’encodage UTF-8 déjà configuré) ?  
+Je peux aussi y inclure un **script d’installation automatique** (`setup.js`) pour simplifier le lancement.

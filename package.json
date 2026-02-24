@@ -1,0 +1,28 @@
+{
+  "name": "seraidi-platform",
+  "version": "2.0.0",
+  "description": "SERAIDI - Plateforme d'entraide mondiale",
+  "scripts": {
+    "server": "cd server && node app.js",
+    "server-dev": "cd server && nodemon app.js",
+    "client": "cd app && npx live-server --port=3000 --no-browser",
+    "client-open": "cd app && npx live-server --port=3000 --open=index.html",
+    "dev": "concurrently \"npm run server-dev\" \"npm run client\"",
+    "install-all": "npm install && cd server && npm install",
+    "kill-ports": "taskkill //F //IM node.exe || echo Aucun processus trouve"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "concurrently": "^8.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "nodemon": "^3.0.1"
+  }
+}

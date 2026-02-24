@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERAIDI - Connexion</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            max-width: 450px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .auth-header .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .auth-header .logo span {
+            color: #ffd700;
+        }
+
+        .auth-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .auth-body {
+            padding: 40px 30px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 50px;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+
+        .form-group input.error {
+            border-color: #ef4444;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .password-field {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #94a3b8;
+            user-select: none;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            color: #64748b;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-google {
+            background: white;
+            color: #334155;
+            border: 2px solid #e2e8f0;
+            margin-top: 15px;
+        }
+
+        .btn-google:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .separator {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .separator::before,
+        .separator::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .separator::before {
+            left: 0;
+        }
+
+        .separator::after {
+            right: 0;
+        }
+
+        .separator span {
+            background: white;
+            padding: 0 15px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .forgot-password a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #3b82f6;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .location-badge {
+            text-align: center;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .location-badge i {
+            margin-right: 5px;
+        }
+
+        .demo-credentials {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .demo-credentials p {
+            margin: 5px 0;
+        }
+
+        .demo-credentials code {
+            background: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <div class="logo">SERAIDI<span>.</span></div>
+            <p>Connectez-vous pour accéder au réseau mondial d'entraide</p>
+        </div>
+        
+        <div class="auth-body">
+            <!-- Onglets -->
+            <div class="tabs">
+                <div class="tab active" id="loginTab" onclick="switchTab('login')">Connexion</div>
+                <div class="tab" id="registerTab" onclick="switchTab('register')">Inscription</div>
+            </div>
+            
+            <!-- Messages d'alerte -->
+            <div id="alertContainer"></div>
+            
+            <!-- Formulaire de connexion -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="votre@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <div class="password-field">
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                        <span class="toggle-password" onclick="togglePassword('loginPassword')">👁️</span>
+                    </div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Se souvenir de moi</label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    <span>Se connecter</span>
+                </button>
+                
+                <div class="separator">
+                    <span>ou</span>
+                </div>
+                
+                <button type="button" class="btn btn-google" onclick="handleGoogleLogin()">
+                    <span>Continuer avec Google</span>
+                </button>
+                
+                <div class="forgot-password">
+                    <a href="#" onclick="showForgotPassword()">Mot de passe oublié ?</a>
+                </div>
+            </form>
+            
+            <!-- Formulaire d'inscription (caché par défaut) -->
+            <form id="registerForm" style="display: none;" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" id="registerName" placeholder="Jean Dupont" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" placeholder="votre@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" id="registerPhone" placeholder="+213 XXX XXX XXX">
+                </div>
+                
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <div class="password-field">
+                        <input type="password" id="registerPassword" placeholder="••••••••" required>
+                        <span class="toggle-password" onclick="togglePassword('registerPassword')">👁️</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Confirmer le mot de passe</label>
+                    <div class="password-field">
+                        <input type="password" id="registerConfirmPassword" placeholder="••••••••" required>
+                        <span class="toggle-password" onclick="togglePassword('registerConfirmPassword')">👁️</span>
+                    </div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="acceptTerms" required>
+                    <label for="acceptTerms">J'accepte les <a href="#" onclick="showTerms()">conditions d'utilisation</a></label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="registerBtn">
+                    <span>S'inscrire</span>
+                </button>
+            </form>
+            
+            <!-- Informations de démonstration -->
+            <div class="demo-credentials">
+                <p><strong>🔐 Mode démo :</strong></p>
+                <p>Email: <code>demo@seraidi.com</code></p>
+                <p>Mot de passe: <code>demo1234</code></p>
+            </div>
+            
+            <div class="location-badge">
+                <i>📍</i> Ksar El Boukhari, Algérie | 🌍 Portée mondiale
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // État
+        let currentTab = 'login';
+        
+        // Changer d'onglet
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Mettre à jour les classes des onglets
+            document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+            document.getElementById('registerTab').classList.toggle('active', tab === 'register');
+            
+            // Afficher/cacher les formulaires
+            document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+        }
+        
+        // Afficher/masquer mot de passe
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+        
+        // Afficher une alerte
+        function showAlert(message, type = 'info') {
+            const alertContainer = document.getElementById('alertContainer');
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type}">
+                    <span>${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+        
+        // Gérer la connexion
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="loading-spinner"></span> Connexion...';
+            
+            try {
+                // Simulation de connexion (à remplacer par un vrai appel API)
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                if (email === 'demo@seraidi.com' && password === 'demo1234') {
+                    // Stocker le token
+                    localStorage.setItem('token', 'demo-token-12345');
+                    localStorage.setItem('user', JSON.stringify({
+                        name: 'Utilisateur Démo',
+                        email: email,
+                        role: 'user'
+                    }));
+                    
+                    if (rememberMe) {
+                        localStorage.setItem('remember', 'true');
+                    }
+                    
+                    showAlert('Connexion réussie ! Redirection...', 'success');
+                    
+                    // Rediriger vers la page précédente ou l'accueil
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const redirect = urlParams.get('redirect') || 'index.html';
+                    
+                    setTimeout(() => {
+                        window.location.href = redirect;
+                    }, 1500);
+                } else {
+                    throw new Error('Email ou mot de passe incorrect');
+                }
+            } catch (error) {
+                showAlert(error.message, 'error');
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<span>Se connecter</span>';
+            }
+        }
+        
+        // Gérer l'inscription
+        async function handleRegister(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                showAlert('Les mots de passe ne correspondent pas', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert('Le mot de passe doit contenir au moins 6 caractères', 'error');
+                return;
+            }
+            
+            const registerBtn = document.getElementById('registerBtn');
+            registerBtn.disabled = true;
+            registerBtn.innerHTML = '<span class="loading-spinner"></span> Inscription...';
+            
+            try {
+                // Simulation d'inscription
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                showAlert('Inscription réussie ! Vous pouvez maintenant vous connecter.', 'success');
+                
+                // Basculer vers l'onglet de connexion
+                setTimeout(() => {
+                    switchTab('login');
+                    document.getElementById('loginEmail').value = email;
+                }, 2000);
+                
+            } catch (error) {
+                showAlert(error.message, 'error');
+                registerBtn.disabled = false;
+                registerBtn.innerHTML = '<span>S\'inscrire</span>';
+            }
+        }
+        
+        // Gérer la connexion Google
+        function handleGoogleLogin() {
+            showAlert('Connexion Google (à venir)', 'info');
+        }
+        
+        // Mot de passe oublié
+        function showForgotPassword() {
+            showAlert('Fonctionnalité de récupération de mot de passe (à venir)', 'info');
+        }
+        
+        // Conditions d'utilisation
+        function showTerms() {
+            showAlert('Conditions d\'utilisation (à venir)', 'info');
+        }
+        
+        // Vérifier si déjà connecté
+        function checkAuth() {
+            if (localStorage.getItem('token')) {
+                const urlParams = new URLSearchParams(window.location.search);
+                const redirect = urlParams.get('redirect') || 'index.html';
+                window.location.href = redirect;
+            }
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            
+            // Remplir automatiquement les identifiants de démo
+            document.getElementById('loginEmail').value = 'demo@seraidi.com';
+            document.getElementById('loginPassword').value = 'demo1234';
+        });
+    </script>
+</body>
+</html>

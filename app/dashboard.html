@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERAIDI - Tableau de bord</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .dashboard-container {
+            padding: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .stat-content h3 {
+            font-size: 1rem;
+            color: #64748b;
+            margin-bottom: 5px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-content .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .stat-content .stat-change {
+            font-size: 0.85rem;
+            color: #10b981;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 1.5rem;
+            color: #1e293b;
+        }
+
+        .view-all {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .view-all:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .requests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .request-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .request-category {
+            background: #f1f5f9;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        .request-urgency {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .urgency-low {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .urgency-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .urgency-high {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+
+        .urgency-emergency {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .request-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .request-description {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .request-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .request-location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .request-date {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .activity-list {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 3px;
+        }
+
+        .activity-time {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: #f8fafc;
+            border-radius: 16px;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 25px;
+            background: white;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 15px;
+            }
+
+            .welcome-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo">SERAIDI<span class="dot">.</span></div>
+                <div class="version-badge">v2.0.0</div>
+            </div>
+            
+            <div class="user-profile-mini" id="profile-btn">
+                <div class="avatar">👤</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">Chargement...</div>
+                    <div class="user-role" id="userRole">Utilisateur</div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Tableau de Bord</span>
+                </div>
+                <div class="nav-item" onclick="window.location.href='create-request.html'">
+                    <span class="nav-icon">➕</span>
+                    <span class="nav-text">Nouvelle demande</span>
+                </div>
+                <div class="nav-item" onclick="window.location.href='requests.html'">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Mes demandes</span>
+                </div>
+                <div class="nav-item" onclick="window.location.href='messages.html'">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Messages</span>
+                    <span class="badge">3</span>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="server-status status-online">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Statut: ✅ Connecté</span>
+                </div>
+                
+                <div class="footer-menu">
+                    <div class="footer-item" onclick="window.location.href='profile.html'">⚙️ Profil</div>
+                    <div class="footer-item" onclick="logout()">🚪 Déconnexion</div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Contenu principal -->
+        <main class="main-content">
+            <div class="dashboard-container">
+                <!-- Section de bienvenue -->
+                <div class="welcome-section">
+                    <h1>Bienvenue, <span id="welcomeName">Apollo</span> !</h1>
+                    <p>Voici un résumé de votre activité sur SERAIDI. Prêt à aider ou à demander de l'aide ?</p>
+                </div>
+                
+                <!-- Statistiques -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <h3>Demandes actives</h3>
+                            <div class="stat-value" id="activeRequests">0</div>
+                            <div class="stat-change">+2 cette semaine</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🤝</div>
+                        <div class="stat-content">
+                            <h3>Aides apportées</h3>
+                            <div class="stat-value" id="helpedCount">0</div>
+                            <div class="stat-change">+5 ce mois</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-content">
+                            <h3>Réputation</h3>
+                            <div class="stat-value" id="reputation">4.8</div>
+                            <div class="stat-change">Excellent</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <h3>Temps de réponse</h3>
+                            <div class="stat-value" id="responseTime">15</div>
+                            <div class="stat-change">minutes en moyenne</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filtres -->
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterRequests('all')">Toutes</button>
+                    <button class="filter-btn" onclick="filterRequests('open')">Ouvertes</button>
+                    <button class="filter-btn" onclick="filterRequests('in_progress')">En cours</button>
+                    <button class="filter-btn" onclick="filterRequests('completed')">Terminées</button>
+                </div>
+                
+                <!-- Demandes récentes -->
+                <div class="section-title">
+                    <h2>Demandes récentes</h2>
+                    <a href="requests.html" class="view-all">Voir toutes →</a>
+                </div>
+                
+                <div class="requests-grid" id="requestsContainer">
+                    <!-- Les demandes seront chargées ici -->
+                </div>
+                
+                <!-- Activité récente -->
+                <div class="section-title">
+                    <h2>Activité récente</h2>
+                </div>
+                
+                <div class="activity-list" id="activityContainer">
+                    <!-- L'activité sera chargée ici -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="api.js"></script>
+    <script>
+        // État
+        let currentUser = null;
+        let allRequests = [];
+        let currentFilter = 'all';
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadUserData();
+            loadRequests();
+            loadActivity();
+        });
+        
+        // Vérifier l'authentification
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html?redirect=dashboard.html';
+                return false;
+            }
+            
+            // Charger l'utilisateur
+            const userStr = localStorage.getItem('user');
+            if (userStr) {
+                currentUser = JSON.parse(userStr);
+                document.getElementById('welcomeName').textContent = currentUser.name || 'Apollo';
+                document.getElementById('userName').textContent = currentUser.name || 'Apollo';
+                document.getElementById('userRole').textContent = currentUser.role || 'Utilisateur';
+            }
+            
+            return true;
+        }
+        
+        // Charger les données utilisateur
+        function loadUserData() {
+            // Simuler des données
+            document.getElementById('activeRequests').textContent = '3';
+            document.getElementById('helpedCount').textContent = '12';
+            document.getElementById('reputation').textContent = '4.8';
+            document.getElementById('responseTime').textContent = '15';
+        }
+        
+        // Charger les demandes
+        function loadRequests() {
+            // Données simulées
+            allRequests = [
+                {
+                    id: 1,
+                    title: "Aide pour courses alimentaires",
+                    description: "Personne âgée besoin d'aide pour faire les courses. Habite au centre-ville.",
+                    category: "shopping",
+                    urgency: "high",
+                    location: "Ksar El Boukhari",
+                    date: "2024-02-24",
+                    status: "open"
+                },
+                {
+                    id: 2,
+                    title: "Aide aux devoirs en mathématiques",
+                    description: "Élève de 3ème besoin d'aide pour préparer le brevet.",
+                    category: "education",
+                    urgency: "medium",
+                    location: "Alger",
+                    date: "2024-02-23",
+                    status: "in_progress"
+                },
+                {
+                    id: 3,
+                    title: "Transport pour rendez-vous médical",
+                    description: "Besoin d'un transport pour aller à l'hôpital ce vendredi.",
+                    category: "transport",
+                    urgency: "emergency",
+                    location: "Blida",
+                    date: "2024-02-22",
+                    status: "completed"
+                },
+                {
+                    id: 4,
+                    title: "Traduction de documents",
+                    description: "Documents administratifs à traduire de l'arabe vers le français.",
+                    category: "translation",
+                    urgency: "low",
+                    location: "En ligne",
+                    date: "2024-02-21",
+                    status: "open"
+                }
+            ];
+            
+            displayRequests();
+        }
+        
+        // Afficher les demandes selon le filtre
+        function displayRequests() {
+            const filtered = currentFilter === 'all' 
+                ? allRequests 
+                : allRequests.filter(r => r.status === currentFilter);
+            
+            const container = document.getElementById('requestsContainer');
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon">📭</div>
+                        <h3>Aucune demande</h3>
+                        <p>Il n'y a pas encore de demande dans cette catégorie.</p>
+                        <button class="btn" onclick="window.location.href='create-request.html'">
+                            Créer une demande
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filtered.map(request => `
+                <div class="request-card" onclick="viewRequest(${request.id})">
+                    <div class="request-header">
+                        <span class="request-category">${getCategoryLabel(request.category)}</span>
+                        <span class="request-urgency urgency-${request.urgency}">${getUrgencyLabel(request.urgency)}</span>
+                    </div>
+                    <h3 class="request-title">${request.title}</h3>
+                    <p class="request-description">${request.description.substring(0, 100)}...</p>
+                    <div class="request-footer">
+                        <span class="request-location">
+                            <span>📍</span> ${request.location}
+                        </span>
+                        <span class="request-date">${formatDate(request.date)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Charger l'activité récente
+        function loadActivity() {
+            const activities = [
+                {
+                    icon: "✅",
+                    title: "Demande complétée",
+                    description: "Aide aux courses - Ksar El Boukhari",
+                    time: "Il y a 2 heures"
+                },
+                {
+                    icon: "🤝",
+                    title: "Nouvelle mission acceptée",
+                    description: "Aide aux devoirs - Alger",
+                    time: "Il y a 5 heures"
+                },
+                {
+                    icon: "⭐",
+                    title: "Nouvelle évaluation reçue",
+                    description: "5 étoiles de Mohammed K.",
+                    time: "Hier"
+                },
+                {
+                    icon: "💬",
+                    title: "Nouveau message",
+                    description: "Sarah vous a envoyé un message",
+                    time: "Hier"
+                }
+            ];
+            
+            const container = document.getElementById('activityContainer');
+            container.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon">${activity.icon}</div>
+                    <div class="activity-content">
+                        <div class="activity-title">${activity.title}</div>
+                        <div class="activity-description">${activity.description}</div>
+                        <div class="activity-time">${activity.time}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Fonctions utilitaires
+        function getCategoryLabel(category) {
+            const labels = {
+                shopping: "🛒 Courses",
+                education: "📚 Éducation",
+                transport: "🚗 Transport",
+                translation: "🌐 Traduction",
+                medical: "🏥 Médical",
+                technical: "💻 Technique",
+                administrative: "📄 Administrative",
+                other: "Autre"
+            };
+            return labels[category] || category;
+        }
+        
+        function getUrgencyLabel(urgency) {
+            const labels = {
+                low: "🟢 Basse",
+                medium: "🟡 Moyenne",
+                high: "🟠 Haute",
+                emergency: "🔴 Urgence"
+            };
+            return labels[urgency] || urgency;
+        }
+        
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const now = new Date();
+            const diff = now - date;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            
+            if (days === 0) return "Aujourd'hui";
+            if (days === 1) return "Hier";
+            if (days < 7) return `Il y a ${days} jours`;
+            return date.toLocaleDateString('fr-FR');
+        }
+        
+        function filterRequests(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            displayRequests();
+        }
+        
+        function viewRequest(id) {
+            window.location.href = `request.html?id=${id}`;
+        }
+        
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
